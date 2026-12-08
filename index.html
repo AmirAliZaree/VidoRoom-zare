@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="ZareVidoRoom - اتاق گفت‌وگوی آنلاین">
+  <title>ZareVidoRoom | اتاق گفت‌وگو</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell">
+
+    <!-- LOGIN SCREEN -->
+    <section class="login-screen" id="loginScreen">
+
+      <div class="login-card">
+
+        <div class="brand-mark">
+          <span class="brand-icon">▶</span>
+        </div>
+
+        <div class="brand-name">
+          Zare<span>VidoRoom</span>
+        </div>
+
+        <p class="login-subtitle">
+          یک اتاق، چندین دوست، گفت‌وگویی زنده
+        </p>
+
+        <div class="login-divider"></div>
+
+        <label for="displayName">نام نمایشی شما</label>
+
+        <input
+          id="displayName"
+          type="text"
+          maxlength="24"
+          placeholder="مثلاً امیرعلی"
+          autocomplete="nickname"
+        >
+
+        <p class="field-hint">
+          نامی که وارد می‌کنید برای سایر افراد اتاق نمایش داده می‌شود.
+        </p>
+
+        <button class="primary-btn full-btn" id="joinBtn">
+          ورود به اتاق <span>←</span>
+        </button>
+
+        <div class="login-foot">
+          <span class="status-dot"></span>
+          فضای دوستانه برای گفت‌وگو
+        </div>
+
+      </div>
+
+      <div class="login-caption">
+        CONNECT • TALK • TOGETHER
+      </div>
+
+    </section>
+
+    <!-- ROOM SCREEN -->
+    <section class="room-screen hidden" id="roomScreen">
+
+      <header class="topbar">
+
+        <a class="top-brand" href="#">
+          <span class="mini-brand-icon">▶</span>
+          <span>Zare<span>VidoRoom</span></span>
+        </a>
+
+        <div class="room-meta">
+          <span class="live-pill">
+            <i></i>
+            اتاق جلسه
+          </span>
+
+          <span class="room-code">
+            اتاق دوستان
+          </span>
+        </div>
+
+        <div class="top-actions">
+
+          <button class="icon-btn" id="copyInviteBtn">
+            ⌁
+          </button>
+
+          <button class="leave-btn" id="leaveBtn">
+            خروج از اتاق
+          </button>
+
+        </div>
+
+      </header>
+
+      <div class="room-layout">
+
+        <!-- MAIN MEETING -->
+        <section class="meeting-main">
+
+          <div class="meeting-heading">
+
+            <div>
+              <p class="eyebrow">YOUR PRIVATE SPACE</p>
+              <h1>اتاق گفت‌وگو</h1>
+              <p class="meeting-description">
+                دوستانت را دعوت کن و کنار هم باشید.
+              </p>
+            </div>
+
+            <div class="participant-counter">
+              <span class="counter-icon">♧</span>
+              <strong id="participantCount">1</strong>
+              <small>/ 30 نفر</small>
+            </div>
+
+          </div>
+
+          <div class="notice-banner" id="demoNotice">
+            <span class="notice-icon">i</span>
+            <span>
+              پیش‌نمایش رابط کاربری: تماس تصویری واقعی هنوز به سرور ارتباطی متصل نشده است.
+            </span>
+          </div>
+
+          <!-- VIDEO GRID -->
+          <div class="video-grid" id="videoGrid">
+
+            <article class="video-tile local-tile">
+
+              <div class="tile-top">
+                <span class="you-tag">شما</span>
+                <span class="connection-dot"></span>
+              </div>
+
+              <div class="avatar avatar-purple" id="localAvatar">
+                ش
+              </div>
+
+              <div class="tile-bottom">
+                <span class="mic-state" id="localMicState">🎙</span>
+                <strong id="localName">کاربر</strong>
+                <span class="you-label">شما</span>
+              </div>
+
+            </article>
+
+            <div class="empty-tile" id="emptyTile">
+
+              <div class="empty-plus">＋</div>
+
+              <strong>دوستانت را دعوت کن</strong>
+
+              <span>
+                لینک اتاق را برای آن‌ها بفرست
+              </span>
+
+              <button class="text-btn" id="inviteFromEmpty">
+                کپی لینک دعوت
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- CONTROLS -->
+          <div class="control-dock">
+
+            <div class="control-group">
+
+              <button class="control-btn" id="micBtn">
+                <span class="control-symbol">🎙</span>
+                <small>میکروفون</small>
+              </button>
+
+              <button class="control-btn" id="cameraBtn">
+                <span class="control-symbol">▣</span>
+                <small>دوربین</small>
+              </button>
+
+              <button class="control-btn" id="chatBtn">
+                <span class="control-symbol">▤</span>
+                <small>گفت‌وگو</small>
+              </button>
+
+            </div>
+
+            <button class="end-call-btn" id="endCallBtn">
+              ☎
+            </button>
+
+            <div class="control-group secondary-controls">
+
+              <button class="control-btn" id="peopleBtn">
+                <span class="control-symbol">♧</span>
+                <small>افراد</small>
+              </button>
+
+              <button class="control-btn" id="fullscreenBtn">
+                <span class="control-symbol">⛶</span>
+                <small>تمام‌صفحه</small>
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- SIDE PANEL -->
+        <aside class="side-panel">
+
+          <div class="panel-tabs">
+
+            <button class="tab active" data-tab="peoplePanel">
+              افراد <span id="tabCount">1</span>
+            </button>
+
+            <button class="tab" data-tab="chatPanel">
+              پیام‌ها
+            </button>
+
+          </div>
+
+          <!-- PEOPLE -->
+          <div class="panel-content" id="peoplePanel">
+
+            <div class="panel-title-row">
+              <strong>حاضرین در اتاق</strong>
+
+              <span class="online-label">
+                <i></i> آنلاین
+              </span>
+            </div>
+
+            <div class="people-list" id="peopleList"></div>
+
+            <div class="admin-card">
+
+              <div class="admin-card-head">
+                <span class="admin-shield">♜</span>
+                <strong>مدیریت اتاق</strong>
+                <span class="admin-badge">مدیر</span>
+              </div>
+
+              <p>
+                در نسخه نهایی، مدیر می‌تواند دسترسی صحبت کردن افراد را از این بخش کنترل کند.
+              </p>
+
+              <div class="admin-preview">
+                <span>اجازه صحبت</span>
+                <strong>فقط با تأیید مدیر</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- CHAT -->
+          <div class="panel-content chat-panel hidden" id="chatPanel">
+
+            <div class="panel-title-row">
+              <strong>گفت‌وگوی متنی</strong>
+              <span class="demo-label">آزمایشی</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+
+              <div class="chat-empty">
+                هنوز پیامی ارسال نشده است.
+                <br>
+                اولین پیام را بنویس!
+              </div>
+
+            </div>
+
+            <form class="chat-form" id="chatForm">
+
+              <input
+                id="chatInput"
+                maxlength="300"
+                placeholder="پیامت را بنویس..."
+                autocomplete="off"
+              >
+
+              <button type="submit">➤</button>
+
+            </form>
+
+            <p class="chat-note">
+              پیام‌ها در این پیش‌نمایش فقط در همین مرورگر ذخیره می‌شوند.
+            </p>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
